@@ -1,0 +1,418 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Builder â€” Kithara</title>
+  <meta name="description" content="Custom private Sri Lanka itinerary planner with instant WhatsApp dispatch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta property="og:title" content="Trip Builder â€” Kithara">
+  <meta property="og:description" content="Custom private Sri Lanka itinerary planner.">
+  <meta property="og:image" content="/images/hero.jpg">
+</head>
+<body>
+  <div class="page-curtain"></div>
+  <div class="cursor-dot"></div>
+
+    <header id="site-header" role="banner">
+    <div class="header-inner container">
+      <a class="site-logo" href="/" aria-label="Kithara — home"><img src="/images/logo.svg" alt="Kithara Crest" class="site-logo-icon" /><span class="site-logo-text">Kithara<span>.</span></span></a>
+
+      <nav id="nav-overlay" aria-label="Main navigation">
+        <ul class="nav-links" role="list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/destinations" class="nav-link">Destinations</a></li>
+          <li><a href="/packages" class="nav-link">Packages</a></li>
+          <li><a href="/experiences" class="nav-link">Experiences</a></li>
+          <li><a href="/trip-builder" class="nav-link">Trip Builder</a></li>
+          <li><a href="/gallery" class="nav-link">Gallery</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+          <li><a href="/contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/trip-builder" class="header-cta">Plan a Trip</a>
+        <button id="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+            <header class="page-header">
+      <div class="container">
+        <div class="stamp-badge">BESPOKE ITINERARY</div>
+        <h1 class="page-title">Design Your Journey</h1>
+        <p class="page-subtitle">Select your preferred destinations, travel party, and boutique tier. Every departure includes a dedicated private chauffeur-guide.</p>
+        
+        <div class="builder-steps-indicator">
+          <div class="step-dot active" data-step="1"><span>01</span> Destinations</div>
+          <div class="step-dot" data-step="2"><span>02</span> Duration &amp; Party</div>
+          <div class="step-dot" data-step="3"><span>03</span> Travel Tier</div>
+          <div class="step-dot" data-step="4"><span>04</span> Itinerary Summary</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="builder-container container">
+      <!-- STEP 1 -->
+      <div class="builder-step active" id="b-step-1">
+        <h2>Step 1: Select Your Destinations</h2>
+        <p class="step-intro">Choose any combination of cultural ruins, mountain passes, and beaches.</p>
+        <div class="builder-dest-grid" id="builder-dest-grid"></div>
+        <div class="builder-nav">
+          <button class="btn-primary next-step-btn" data-next="2">Proceed to Pace &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="builder-step" id="b-step-2">
+        <h2>Step 2: Duration, Travellers &amp; Season</h2>
+        <div class="builder-form-group">
+          <label>Target Days: <span id="days-val">10</span> Days</label>
+          <input type="range" id="days-input" min="3" max="21" value="10" class="builder-range">
+        </div>
+
+        <div class="builder-form-group">
+          <label>Number of Travellers: <span id="pax-val">2</span> Persons</label>
+          <div class="pax-counter">
+            <button type="button" id="pax-minus" class="pax-btn">-</button>
+            <span id="pax-display">2</span>
+            <button type="button" id="pax-plus" class="pax-btn">+</button>
+          </div>
+        </div>
+
+        <div class="builder-form-group">
+          <label>Planned Month of Departure:</label>
+          <div class="months-grid" id="months-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="builder-nav">
+          <button class="btn-secondary prev-step-btn" data-prev="1">&larr; Back</button>
+          <button class="btn-primary next-step-btn" data-next="3">Proceed to Style &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="builder-step" id="b-step-3">
+        <h2>Step 3: Travel Tier &amp; Focus</h2>
+        <div class="style-cards-grid">
+          <div class="style-card" data-style="Budget (Authentic Guesthouses)">
+            <h4>Authentic / Budget</h4>
+            <p>Clean family-run guesthouses, private AC vehicle, focused on rich local interaction.</p>
+            <span class="style-rate">~USD 85 / person / day (est)</span>
+          </div>
+          <div class="style-card active" data-style="Comfort (Boutique & 4-Star)">
+            <span class="badge-recommended">POPULAR</span>
+            <h4>Comfort / Boutique</h4>
+            <p>Characterful 3-4 star boutique hotels, tea bungalows, and tranquil jungle eco-lodges.</p>
+            <span class="style-rate">~USD 180 / person / day (est)</span>
+          </div>
+          <div class="style-card" data-style="Luxury (Heritage Villas & 5-Star)">
+            <h4>Refined / Luxury</h4>
+            <p>Private pool villas, legendary tea planter bungalows, and premier coastal retreats.</p>
+            <span class="style-rate">~USD 350 / person / day (est)</span>
+          </div>
+        </div>
+
+        <div class="interests-group">
+          <label>Key Interests:</label>
+          <div class="tags-cloud" id="interests-cloud">
+            <button type="button" class="tag-btn active" data-int="Wildlife & Safaris">Wildlife &amp; Safaris</button>
+            <button type="button" class="tag-btn active" data-int="Ancient History">Ancient History</button>
+            <button type="button" class="tag-btn" data-int="Tea Trails & Hiking">Tea Trails &amp; Hiking</button>
+            <button type="button" class="tag-btn" data-int="Surfing & Coast">Surfing &amp; Coast</button>
+            <button type="button" class="tag-btn" data-int="Sri Lankan Gastronomy">Sri Lankan Gastronomy</button>
+            <button type="button" class="tag-btn" data-int="Ayurveda Wellness">Ayurveda Wellness</button>
+          </div>
+        </div>
+
+        <div class="builder-nav">
+          <button class="btn-secondary prev-step-btn" data-prev="2">&larr; Back</button>
+          <button class="btn-primary next-step-btn" data-next="4">Review Itinerary &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="builder-step" id="b-step-4">
+        <h2>Step 4: Itinerary Blueprint &amp; WhatsApp Dispatch</h2>
+        
+        <div class="summary-box">
+          <div class="summary-header">
+            <h3>Custom Trip Specification</h3>
+            <span class="stamp-badge">NO OBLIGATION</span>
+          </div>
+          <div class="summary-details" id="summary-details">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="summary-estimate" id="summary-estimate">
+            <!-- Rendered by JS -->
+          </div>
+          <p class="micro-note text-center">&ast; Pricing is an approximate planning estimate only, not a formal binding quote. Airfare not included.</p>
+          
+          <div class="summary-actions">
+            <a href="#" id="builder-wa-send" class="btn-primary btn-block" target="_blank" rel="noopener">Dispatch Enquiry via WhatsApp &rarr;</a>
+          </div>
+        </div>
+
+        <div class="builder-nav">
+          <button class="btn-secondary prev-step-btn" data-prev="3">&larr; Modify Parameters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="/" class="site-logo">Kithara<span>.</span></a>
+        <p class="footer-tagline">Sri Lanka, Drawn from Memory.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <a href="https://wa.me/94770000000" class="footer-wa" target="_blank" rel="noopener">+94 77 000 0000</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kithara. All rights reserved.</p>
+      <div class="footer-meta">
+        <a href="/credits">Licences &amp; Credits</a>
+        <a href="/admin">Admin Access</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/credits.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const data = window.SITE_DATA || {};
+        const dests = data.destinations || [];
+        const waNumber = data.whatsapp || '94770000000';
+
+        const state = {
+          selectedDests: ['sigiriya', 'kandy', 'ella', 'galle'],
+          days: 10,
+          pax: 2,
+          month: 'November',
+          style: 'Comfort (Boutique & 4-Star)',
+          interests: ['Wildlife & Safaris', 'Ancient History']
+        };
+
+        // Parse query params for prefill
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('dest')) {
+          const prefill = urlParams.get('dest').split(',');
+          state.selectedDests = prefill;
+        } else if (urlParams.has('pkg')) {
+          const pkgId = urlParams.get('pkg');
+          const pkg = (data.packages || []).find(p => p.id === pkgId);
+          if (pkg) {
+            state.days = pkg.days;
+            // Match destination names to ids
+            const matchedIds = [];
+            (pkg.route || []).forEach(r => {
+              const f = dests.find(d => d.name.toLowerCase() === r.toLowerCase());
+              if (f) matchedIds.push(f.id);
+            });
+            if (matchedIds.length > 0) state.selectedDests = matchedIds;
+          }
+        }
+
+        // Render Destinations Grid
+        const destGrid = document.getElementById('builder-dest-grid');
+        destGrid.innerHTML = '';
+        dests.forEach(d => {
+          const isSel = state.selectedDests.includes(d.id);
+          const tile = document.createElement('div');
+          tile.className = `builder-dest-tile ${isSel ? 'selected' : ''}`;
+          tile.dataset.id = d.id;
+          tile.innerHTML = `
+            <img src="/${d.img}" alt="${d.name}" loading="lazy" onerror="this.src='/images/hero.jpg'">
+            <div class="builder-dest-caption">
+              <strong>${d.name}</strong>
+              <span>${d.region}</span>
+            </div>
+            <div class="tile-check">&#10003;</div>
+          `;
+          tile.addEventListener('click', () => {
+            if (state.selectedDests.includes(d.id)) {
+              if (state.selectedDests.length > 1) {
+                state.selectedDests = state.selectedDests.filter(x => x !== d.id);
+                tile.classList.remove('selected');
+              }
+            } else {
+              state.selectedDests.push(d.id);
+              tile.classList.add('selected');
+            }
+          });
+          destGrid.appendChild(tile);
+        });
+
+        // Days slider
+        const daysInput = document.getElementById('days-input');
+        const daysVal = document.getElementById('days-val');
+        daysInput.value = state.days;
+        daysVal.textContent = state.days;
+        daysInput.addEventListener('input', (e) => {
+          state.days = parseInt(e.target.value);
+          daysVal.textContent = state.days;
+        });
+
+        // Pax counter
+        const paxMinus = document.getElementById('pax-minus');
+        const paxPlus = document.getElementById('pax-plus');
+        const paxVal = document.getElementById('pax-val');
+        const paxDisplay = document.getElementById('pax-display');
+        paxMinus.addEventListener('click', () => {
+          if (state.pax > 1) {
+            state.pax--;
+            paxVal.textContent = state.pax;
+            paxDisplay.textContent = state.pax;
+          }
+        });
+        paxPlus.addEventListener('click', () => {
+          if (state.pax < 16) {
+            state.pax++;
+            paxVal.textContent = state.pax;
+            paxDisplay.textContent = state.pax;
+          }
+        });
+
+        // Months
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const monthsGrid = document.getElementById('months-grid');
+        monthsGrid.innerHTML = '';
+        months.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `month-btn ${m === state.month ? 'active' : ''}`;
+          btn.textContent = m.substring(0, 3);
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.month = m;
+          });
+          monthsGrid.appendChild(btn);
+        });
+
+        // Style cards
+        document.querySelectorAll('.style-card').forEach(card => {
+          card.addEventListener('click', () => {
+            document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            state.style = card.dataset.style;
+          });
+        });
+
+        // Interests tags
+        document.querySelectorAll('.tag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.int;
+            if (btn.classList.contains('active')) {
+              btn.classList.remove('active');
+              state.interests = state.interests.filter(i => i !== val);
+            } else {
+              btn.classList.add('active');
+              state.interests.push(val);
+            }
+          });
+        });
+
+        // Step Navigation
+        function goToStep(num) {
+          document.querySelectorAll('.builder-step').forEach(s => s.classList.remove('active'));
+          document.querySelectorAll('.step-dot').forEach(d => {
+            const sn = parseInt(d.dataset.step);
+            d.classList.toggle('active', sn === num);
+          });
+          document.getElementById(`b-step-${num}`).classList.add('active');
+          if (num === 4) updateSummary();
+          window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.next-step-btn').forEach(btn => {
+          btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.next)));
+        });
+        document.querySelectorAll('.prev-step-btn').forEach(btn => {
+          btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.prev)));
+        });
+        document.querySelectorAll('.step-dot').forEach(dot => {
+          dot.addEventListener('click', () => goToStep(parseInt(dot.dataset.step)));
+        });
+
+        // Summary builder
+        function updateSummary() {
+          const selNames = state.selectedDests.map(id => {
+            const d = dests.find(x => x.id === id);
+            return d ? d.name : id;
+          });
+
+          let dailyCost = 180;
+          if (state.style.includes('Budget')) dailyCost = 85;
+          if (state.style.includes('Luxury')) dailyCost = 350;
+          const totalEstimate = dailyCost * state.days * state.pax;
+
+          const detailsEl = document.getElementById('summary-details');
+          detailsEl.innerHTML = `
+            <div class="summary-row"><strong>Route Stops:</strong> <span>${selNames.join(' &rarr; ')}</span></div>
+            <div class="summary-row"><strong>Duration:</strong> <span>${state.days} Days / ${state.days - 1} Nights</span></div>
+            <div class="summary-row"><strong>Travellers:</strong> <span>${state.pax} Person(s)</span></div>
+            <div class="summary-row"><strong>Month:</strong> <span>${state.month}</span></div>
+            <div class="summary-row"><strong>Tier:</strong> <span>${state.style}</span></div>
+            <div class="summary-row"><strong>Interests:</strong> <span>${state.interests.join(', ') || 'General Sightseeing'}</span></div>
+          `;
+
+          const estEl = document.getElementById('summary-estimate');
+          estEl.innerHTML = `
+            <div class="est-amount">Estimated Total: ~USD ${totalEstimate.toLocaleString()}</div>
+            <div class="est-per-pax">Approx. USD ${Math.round(totalEstimate / state.pax).toLocaleString()} per person</div>
+          `;
+
+          const waMsg = encodeURIComponent(
+            `Hello Kithara!\n\n` +
+            `I have configured a custom Sri Lanka trip blueprint on your website:\n` +
+            `â€¢ Destinations: ${selNames.join(', ')}\n` +
+            `â€¢ Duration: ${state.days} Days\n` +
+            `â€¢ Party: ${state.pax} Person(s)\n` +
+            `â€¢ Month: ${state.month}\n` +
+            `â€¢ Style: ${state.style}\n` +
+            `â€¢ Interests: ${state.interests.join(', ')}\n` +
+            `â€¢ Planning Estimate: ~USD ${totalEstimate.toLocaleString()}\n\n` +
+            `Could you review this route and provide driver-guide options and boutique lodge availability?`
+          );
+
+          document.getElementById('builder-wa-send').href = `https://wa.me/${waNumber}?text=${waMsg}`;
+        }
+
+      } catch (err) {
+        console.error('Trip builder error', err);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
