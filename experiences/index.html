@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curated Experiences — Kithara</title>
+  <meta name="description" content="Distinctive Sri Lankan experiences: high-country trains, dawn climbs, blue whale expeditions, and heritage culinary walks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta property="og:title" content="Curated Experiences — Kithara">
+  <meta property="og:description" content="Distinctive Sri Lankan experiences curated for discerning travelers.">
+  <meta property="og:image" content="/images/hero.jpg">
+</head>
+<body>
+  <div class="page-curtain"></div>
+  <div class="cursor-dot"></div>
+
+  <header id="site-header" role="banner">
+    <div class="header-inner container">
+      <a class="site-logo" href="/" aria-label="Kithara — home"><img src="/images/logo.svg" alt="Kithara Crest" class="site-logo-icon" /><span class="site-logo-text">Kithara<span>.</span></span></a>
+
+      <nav id="nav-overlay" aria-label="Main navigation">
+        <ul class="nav-links" role="list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/destinations" class="nav-link">Destinations</a></li>
+          <li><a href="/packages" class="nav-link">Packages</a></li>
+          <li><a href="/experiences" class="nav-link active">Experiences</a></li>
+          <li><a href="/trip-builder" class="nav-link">Trip Builder</a></li>
+          <li><a href="/gallery" class="nav-link">Gallery</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+          <li><a href="/contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/trip-builder" class="header-cta">Plan a Trip</a>
+        <button id="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered Aesthetic Hero -->
+            <header class="page-header">
+      <div class="container">
+        <div class="stamp-badge">SIGNATURE EXPERIENCES</div>
+        <h1 class="page-title">Beyond the Itinerary</h1>
+        <p class="page-subtitle">Singular moments that can only be unlocked with local rapport and unhurried pacing. Every journey with Kithara is tailored around these authentic encounters.</p>
+        
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Experiences</button>
+          <button class="filter-btn" data-filter="wildlife">Wildlife &amp; Safari</button>
+          <button class="filter-btn" data-filter="culture">Living Culture</button>
+          <button class="filter-btn" data-filter="adventure">Active &amp; Adventure</button>
+          <button class="filter-btn" data-filter="food">Gastronomy</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Balanced Grid Section -->
+    <section class="experiences-section">
+      <div class="exp-grid" id="exp-grid">
+        <!-- Pre-rendered Static Visual Cards for Immediate Loading -->
+        <article class="exp-card" data-cat="adventure">
+          <div class="exp-card-media">
+            <img src="/images/exp-train.jpg" alt="Ella Scenic Train" loading="lazy">
+            <span class="exp-cat-badge">Adventure</span>
+            <span class="exp-loc-badge">Hill Country</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Ella Scenic Train</h3>
+            <p>The Colombo-to-Ella train is frequently cited as one of the world's most beautiful rail journeys. We arrange reserved seats in second class through cloud forest and tea estates, with open doors.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">Half Day &bull; Morning</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="wildlife">
+          <div class="exp-card-media">
+            <img src="/images/exp-whale.jpg" alt="Blue Whale Watching" loading="lazy">
+            <span class="exp-cat-badge">Wildlife</span>
+            <span class="exp-loc-badge">Mirissa</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Blue Whale Watching</h3>
+            <p>The waters off Mirissa host blue whales from November to April — the largest creatures to inhabit Earth. We partner exclusively with ethical operators observing strict distance protocols.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">4 Hours &bull; Dawn</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="wildlife">
+          <div class="exp-card-media">
+            <img src="/images/exp-safari.jpg" alt="Leopard Safari, Yala" loading="lazy">
+            <span class="exp-cat-badge">Wildlife</span>
+            <span class="exp-loc-badge">Yala National Park</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Leopard Safari, Yala</h3>
+            <p>Dawn game drives in Yala Block 1, the most leopard-dense territory on the planet. Accompanied by expert naturalists who track resident prides across scrublands and waterholes.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">Full Day Safari</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="culture">
+          <div class="exp-card-media">
+            <img src="/images/exp-sigiriya.jpg" alt="Sigiriya at Sunrise" loading="lazy">
+            <span class="exp-cat-badge">Culture</span>
+            <span class="exp-loc-badge">Cultural Triangle</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Sigiriya at Sunrise</h3>
+            <p>Arrive at the base at 6:30 AM before the heat and crowds. Ascend the ancient sky fortress in crisp morning air as the golden mist lifts across the surrounding jungle canopy.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">3 Hours &bull; Early Morning</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="culture">
+          <div class="exp-card-media">
+            <img src="/images/exp-tea.jpg" alt="Tea Trail &amp; Tasting" loading="lazy">
+            <span class="exp-cat-badge">Culture</span>
+            <span class="exp-loc-badge">Bogawantalawa</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Tea Trail &amp; Tasting</h3>
+            <p>Walk the historic planter trails between colonial-era tea bungalows, then sit with the resident estate master for an authentic cupping to explore nuanced single-origin grades.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">Half Day &bull; Afternoon</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="culture">
+          <div class="exp-card-media">
+            <img src="/images/exp-galle.jpg" alt="Galle Fort Walk" loading="lazy">
+            <span class="exp-cat-badge">Culture</span>
+            <span class="exp-loc-badge">Galle Coast</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Galle Fort Walk</h3>
+            <p>A sunset exploration of the UNESCO Dutch ramparts alongside a heritage resident historian, stepping past artisan spice houses, old colonial bastions, and private verandahs.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">2.5 Hours &bull; Sunset</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="food">
+          <div class="exp-card-media">
+            <img src="/images/exp-cooking.jpg" alt="Village Cooking Class" loading="lazy">
+            <span class="exp-cat-badge">Gastronomy</span>
+            <span class="exp-loc-badge">Kandy Foothills</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Village Cooking Class</h3>
+            <p>Forage morning produce at the local open bazaar, then gather in a traditional clay-oven village kitchen to roast spices, prepare coconut sambols, and simmer curries over firewood.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">3.5 Hours &bull; Lunch</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-cat="adventure">
+          <div class="exp-card-media">
+            <img src="/images/exp-adamspeak.jpg" alt="Adam's Peak Night Hike" loading="lazy">
+            <span class="exp-cat-badge">Adventure</span>
+            <span class="exp-loc-badge">Central Highlands</span>
+          </div>
+          <div class="exp-card-body">
+            <h3>Adam's Peak Night Hike</h3>
+            <p>Climb the lantern-illuminated sacred pilgrim staircase under the stars, reaching the holy mountain apex just as the sun casts its legendary triangular shadow across the clouds.</p>
+            <div class="exp-card-footer">
+              <span class="exp-duration">Overnight &bull; Midnight</span>
+              <a href="/trip-builder" class="exp-card-link">Add to Trip &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bespoke Experience Callout Banner -->
+      <div class="exp-custom-banner">
+        <h2>Looking for a Bespoke Sri Lankan Encounter?</h2>
+        <p>Whether you dream of tracking elusive blue whales on a private catamaran, private architectural tours of Geoffrey Bawa's estates, or secret surfing coves, our travel specialists build it seamlessly into your itinerary.</p>
+        <div class="banner-actions">
+          <a href="/trip-builder" class="btn-primary" style="background: #C86D51; color: #FFFFFF; border-color: #C86D51; padding: 0.9rem 2.2rem; font-weight: 600;">Build with Trip Planner &rarr;</a>
+          <a href="https://wa.me/94770000000" class="btn-secondary" target="_blank" rel="noopener" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(255,255,255,0.3); padding: 0.9rem 2.2rem;">Direct WhatsApp Consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="/" class="site-logo">Kithara<span>.</span></a>
+        <p class="footer-tagline">Sri Lanka, Drawn from Memory.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/experiences">Experiences</a></li>
+          <li><a href="/trip-builder">Trip Builder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <a href="https://wa.me/94770000000" class="footer-wa" target="_blank" rel="noopener">+94 77 000 0000</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kithara. All rights reserved.</p>
+      <div class="footer-meta">
+        <a href="/credits">Licences &amp; Credits</a>
+        <a href="/admin">Admin Access</a>
+      </div>
+    </div>
+  </footer>
+
+    <script src="/js/data.js"></script>
+  <script src="/js/credits.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (function() {
+      function setupExperienceFilters() {
+        var btns = document.querySelectorAll('.filter-btn');
+        var cards = document.querySelectorAll('.exp-card');
+        if (!btns.length || !cards.length) return;
+
+        btns.forEach(function(b) {
+          b.addEventListener('click', function(e) {
+            e.preventDefault();
+            btns.forEach(function(x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            
+            var filter = b.getAttribute('data-filter') || 'all';
+
+            cards.forEach(function(card) {
+              var cat = card.getAttribute('data-cat');
+              if (filter === 'all' || cat === filter) {
+                card.style.removeProperty('display');
+                card.classList.remove('card-hidden');
+              } else {
+                card.style.setProperty('display', 'none', 'important');
+                card.classList.add('card-hidden');
+              }
+            });
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupExperienceFilters);
+      } else {
+        setupExperienceFilters();
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
