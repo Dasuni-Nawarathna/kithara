@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination — Kithara</title>
+  <meta name="description" content="Detailed field notes and private journey planning for Sri Lanka.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta property="og:title" content="Destination — Kithara">
+  <meta property="og:description" content="Detailed field notes and private journey planning for Sri Lanka.">
+  <meta property="og:image" content="/images/hero.jpg">
+</head>
+<body>
+  <div class="page-curtain"></div>
+  <div class="cursor-dot"></div>
+
+    <header id="site-header" role="banner">
+    <div class="header-inner container">
+      <a class="site-logo" href="/" aria-label="Kithara — home"><img src="/images/logo.svg" alt="Kithara Crest" class="site-logo-icon" /><span class="site-logo-text">Kithara<span>.</span></span></a>
+
+      <nav id="nav-overlay" aria-label="Main navigation">
+        <ul class="nav-links" role="list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/destinations" class="nav-link">Destinations</a></li>
+          <li><a href="/packages" class="nav-link">Packages</a></li>
+          <li><a href="/experiences" class="nav-link">Experiences</a></li>
+          <li><a href="/trip-builder" class="nav-link">Trip Builder</a></li>
+          <li><a href="/gallery" class="nav-link">Gallery</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+          <li><a href="/contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/trip-builder" class="header-cta">Plan a Trip</a>
+        <button id="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="destination-main">
+    <div class="dest-detail-hero" id="detail-hero">
+      <div class="dest-detail-hero-bg" id="detail-hero-bg"></div>
+      <div class="dest-detail-hero-overlay"></div>
+      <div class="container dest-detail-hero-content">
+        <div class="stamp-badge" id="detail-region">PROVINCE</div>
+        <h1 id="detail-name" class="split-word">Destination</h1>
+        <p id="detail-tagline" class="lead"></p>
+      </div>
+    </div>
+
+    <section class="dest-detail-body container">
+      <div class="dest-content-grid">
+        <div class="dest-main-text">
+          <div class="detail-section">
+            <h3>Field Notes</h3>
+            <p id="detail-desc" class="body-lg"></p>
+          </div>
+
+          <div class="detail-section">
+            <h3>Curated Highlights</h3>
+            <ul class="highlights-list" id="detail-highlights">
+              <!-- JS rendered -->
+            </ul>
+          </div>
+
+          <div class="detail-section season-box">
+            <h4>Best Season &amp; Pacing</h4>
+            <div class="season-meta">
+              <div>
+                <strong>Ideal Window:</strong>
+                <span id="detail-season"></span>
+              </div>
+              <div>
+                <strong>Suggested Stay:</strong>
+                <span id="detail-days"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dest-sidebar">
+          <div class="booking-card">
+            <div class="stamp-badge">PRIVATE DISPATCH</div>
+            <h3>Include in your private itinerary</h3>
+            <p>Every itinerary is driver-guided with your own vehicle. Add this destination to a custom journey.</p>
+            <a href="#" id="detail-wa-btn" class="btn-primary btn-block" target="_blank" rel="noopener">Inquire via WhatsApp &rarr;</a>
+            <a href="#" id="detail-builder-btn" class="btn-secondary btn-block">Add to Trip Builder</a>
+            <p class="micro-note">&ast; Instant response. Direct chauffeur logistics.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="related-section container">
+      <h2>Other Stops on the Map</h2>
+      <div class="dest-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="/" class="site-logo">Kithara<span>.</span></a>
+        <p class="footer-tagline">Sri Lanka, Drawn from Memory.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/trip-builder">Trip Builder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <a href="https://wa.me/94770000000" class="footer-wa" target="_blank" rel="noopener">+94 77 000 0000</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kithara. All rights reserved.</p>
+      <div class="footer-meta">
+        <a href="/credits">Licences &amp; Credits</a>
+        <a href="/admin">Admin Access</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/credits.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const data = window.SITE_DATA || {};
+        const dests = data.destinations || [];
+
+        const dest = dests.find(d => d.id === id) || dests[0];
+        if (!dest) {
+          window.location.href = '/destinations';
+          return;
+        }
+
+        document.title = `${dest.name} — Field Notes | Kithara`;
+        document.getElementById('detail-name').textContent = dest.name;
+        document.getElementById('detail-region').textContent = dest.region;
+        document.getElementById('detail-tagline').textContent = dest.tagline;
+        document.getElementById('detail-desc').textContent = dest.desc;
+        document.getElementById('detail-season').textContent = dest.season;
+        document.getElementById('detail-days').textContent = `${dest.days} ${dest.days > 1 ? 'Days' : 'Day'}`;
+
+        const bg = document.getElementById('detail-hero-bg');
+        bg.style.backgroundImage = `url('/${dest.img}')`;
+
+        const hlList = document.getElementById('detail-highlights');
+        hlList.innerHTML = '';
+        (dest.highlights || []).forEach(hl => {
+          const li = document.createElement('li');
+          li.textContent = hl;
+          hlList.appendChild(li);
+        });
+
+        const waNumber = data.whatsapp || '94770000000';
+        const msg = encodeURIComponent(`Hello Kithara! I'm interested in visiting ${dest.name} (${dest.region}) on a private guided tour. Could you help advise on an itinerary?`);
+        document.getElementById('detail-wa-btn').href = `https://wa.me/${waNumber}?text=${msg}`;
+        document.getElementById('detail-builder-btn').href = `/trip-builder?dest=${dest.id}`;
+
+        const related = dests.filter(d => d.id !== dest.id).slice(0, 3);
+        const relGrid = document.getElementById('related-grid');
+        relGrid.innerHTML = '';
+        related.forEach(r => {
+          const card = document.createElement('article');
+          card.className = 'dest-card';
+          card.innerHTML = `
+            <div class="dest-card-img-wrap">
+              <img src="/${r.img}" alt="${r.name}" loading="lazy" onerror="this.src='/images/hero.jpg'">
+              <span class="dest-region-badge">${r.region}</span>
+            </div>
+            <div class="dest-card-body">
+              <h3>${r.name}</h3>
+              <p class="dest-card-tagline">${r.tagline}</p>
+              <a href="/destination?id=${r.id}" class="dest-card-link">Explore &rarr;</a>
+            </div>
+          `;
+          relGrid.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error('Detail page error', err);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
