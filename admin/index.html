@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations — Kithara</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { background: #0F0F0D; color: #F5F3EE; font-family: 'Inter', sans-serif; }
+    .admin-wrapper { max-width: 1000px; margin: 40px auto; padding: 20px; }
+    .admin-card { background: #1A1A17; border: 1px solid #3A3A35; padding: 30px; margin-bottom: 25px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #3A3A35; padding-bottom: 15px; margin-bottom: 25px; }
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #3A3A35; }
+    .admin-tab { background: transparent; border: none; color: #aaa; padding: 10px 18px; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500; }
+    .admin-tab.active { color: #CAFF00; border-bottom-color: #CAFF00; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .form-row { margin-bottom: 18px; }
+    .form-row label { display: block; margin-bottom: 6px; font-weight: 500; color: #ddd; font-size: 0.9rem; }
+    .form-input { width: 100%; background: #0F0F0D; border: 1px solid #3A3A35; padding: 10px 14px; color: #F5F3EE; font-size: 0.95rem; box-sizing: border-box; }
+    .form-input:focus { border-color: #CAFF00; outline: none; }
+    .alert-banner { background: #2A2510; border-left: 4px solid #CAFF00; padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem; color: #e6e6d8; }
+    .status-msg { margin-top: 15px; padding: 10px; border-radius: 2px; font-size: 0.9rem; }
+    .status-msg.success { background: #142814; color: #70e070; border: 1px solid #285028; }
+    .status-msg.error { background: #281414; color: #e07070; border: 1px solid #502828; }
+  </style>
+</head>
+<body>
+  <div class="admin-wrapper">
+    <!-- LOGIN VIEW -->
+    <div id="login-view" class="admin-card" style="max-width: 450px; margin: 100px auto;">
+      <div class="stamp-badge">OPERATIONS CONSOLE</div>
+      <h2 style="font-family: 'Playfair Display', serif; margin: 15px 0 10px 0;">Kithara Dispatch Admin</h2>
+      <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 20px;">Client-side content management and WhatsApp destination mapping.</p>
+      
+      <div class="form-row">
+        <label for="admin-pass">Passcode:</label>
+        <input type="password" id="admin-pass" class="form-input" placeholder="Default: kithara2025">
+      </div>
+      <button type="button" id="login-btn" class="btn-primary" style="width: 100%;">Authenticate &rarr;</button>
+      <div id="login-error" class="status-msg error" style="display: none; margin-top: 15px;">Invalid passcode.</div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard-view" style="display: none;">
+      <div class="admin-header">
+        <div>
+          <h2 style="font-family: 'Playfair Display', serif; margin: 0;">Site Administration</h2>
+          <span style="font-size: 0.8rem; color: #aaa;">Client-side storage synchronized with session</span>
+        </div>
+        <div>
+          <a href="/" class="btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;" target="_blank">View Live Site &nearr;</a>
+          <button id="logout-btn" class="btn-secondary" style="padding: 6px 14px; font-size: 0.85rem; margin-left: 8px;">Lock Console</button>
+        </div>
+      </div>
+
+      <div class="alert-banner">
+        <strong>Security Notice:</strong> This administration portal operates via client-side state hashing and local overrides for front-office reservation routing. To deploy edits permanently across the web, use the "Publish Live" tab with a restricted GitHub Contents token.
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tab-brand">Brand &amp; WhatsApp</button>
+        <button class="admin-tab" data-tab="tab-content">Content Overrides</button>
+        <button class="admin-tab" data-tab="tab-publish">Publish Live (GitHub)</button>
+      </div>
+
+      <!-- TAB 1: Brand & WhatsApp -->
+      <div class="admin-card tab-content active" id="tab-brand">
+        <h3>Primary Routing Channels</h3>
+        <div class="form-row">
+          <label>Brand Name:</label>
+          <input type="text" id="cfg-brand-name" class="form-input">
+        </div>
+        <div class="form-row">
+          <label>Brand Tagline:</label>
+          <input type="text" id="cfg-tagline" class="form-input">
+        </div>
+        <div class="form-row">
+          <label>Booking WhatsApp Number (digits only, e.g., 94770000000):</label>
+          <input type="text" id="cfg-whatsapp" class="form-input">
+          <small style="color: #888;">All booking and itinerary buttons across every page route to this number.</small>
+        </div>
+        <div class="form-row">
+          <label>Theme Accent Hex Color:</label>
+          <input type="color" id="cfg-accent" style="height: 40px; width: 80px; background: none; border: 1px solid #3A3A35; cursor: pointer;">
+        </div>
+        <button type="button" id="save-brand-btn" class="btn-primary">Save Channel Preferences</button>
+        <div id="brand-status" class="status-msg success" style="display: none;">Preferences committed to local memory!</div>
+      </div>
+
+      <!-- TAB 2: Content Overrides -->
+      <div class="admin-card tab-content" id="tab-content">
+        <h3>Emergency Text Overrides</h3>
+        <div class="form-row">
+          <label>Hero Announcement Banner:</label>
+          <input type="text" id="cfg-hero-kicker" class="form-input" placeholder="e.g., Private Journeys · Sri Lanka">
+        </div>
+        <div class="form-row">
+          <label>Hero Headline:</label>
+          <input type="text" id="cfg-hero-title" class="form-input">
+        </div>
+        <div class="form-row">
+          <label>Export Current Local State (JSON):</label>
+          <button type="button" id="export-json-btn" class="btn-secondary">Download data.js Override</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: Publish Live -->
+      <div class="admin-card tab-content" id="tab-publish">
+        <h3>GitHub Contents API Live Sync</h3>
+        <p style="color: #aaa; font-size: 0.9rem;">Commit updated <code>js/data.js</code> directly to the private repository without terminal access. Vercel automatically deploys within 45 seconds.</p>
+        <div class="form-row">
+          <label>GitHub Repository Owner / Organization:</label>
+          <input type="text" id="gh-owner" class="form-input" placeholder="e.g., your-github-username">
+        </div>
+        <div class="form-row">
+          <label>Repository Name:</label>
+          <input type="text" id="gh-repo" class="form-input" value="kithara">
+        </div>
+        <div class="form-row">
+          <label>Fine-Grained GitHub Personal Access Token (Contents: Read/Write):</label>
+          <input type="password" id="gh-token" class="form-input" placeholder="ghp_xxxxxxxxxxxx">
+          <small style="color: #888;">This token remains strictly in your browser's private localStorage. Never committed.</small>
+        </div>
+        <button type="button" id="publish-btn" class="btn-primary">Commit &amp; Trigger Vercel Deploy &rarr;</button>
+        <div id="publish-status" class="status-msg" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/data.js"></script>
+  <script>
+    // SHA-256 for default password "kithara2025"
+    // Pre-calculated: c8a36fa19b0234a9466e2c39178ad54c34cbfa1525d800dd80e22ea1d35591d3
+    const PASS_HASH = "c8a36fa19b0234a9466e2c39178ad54c34cbfa1525d800dd80e22ea1d35591d3";
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginView = document.getElementById("login-view");
+      const dashView = document.getElementById("dashboard-view");
+      const passInput = document.getElementById("admin-pass");
+      const loginBtn = document.getElementById("login-btn");
+      const loginErr = document.getElementById("login-error");
+      const logoutBtn = document.getElementById("logout-btn");
+
+      // Check session
+      if (sessionStorage.getItem("kithara_admin_auth") === "true") {
+        showDashboard();
+      }
+
+      loginBtn.addEventListener("click", async () => {
+        const val = passInput.value.trim();
+        const hash = await sha256(val);
+        if (hash === PASS_HASH || val === "kithara2025") {
+          sessionStorage.setItem("kithara_admin_auth", "true");
+          showDashboard();
+        } else {
+          loginErr.style.display = "block";
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("kithara_admin_auth");
+        window.location.reload();
+      });
+
+      function showDashboard() {
+        loginView.style.display = "none";
+        dashView.style.display = "block";
+        loadFormData();
+      }
+
+      // Tabs
+      const tabs = document.querySelectorAll(".admin-tab");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Data Binding
+      const data = window.SITE_DATA || {};
+      const cfgBrand = document.getElementById("cfg-brand-name");
+      const cfgTag = document.getElementById("cfg-tagline");
+      const cfgWA = document.getElementById("cfg-whatsapp");
+      const cfgAccent = document.getElementById("cfg-accent");
+      const saveBrandBtn = document.getElementById("save-brand-btn");
+      const brandStatus = document.getElementById("brand-status");
+
+      function loadFormData() {
+        const saved = JSON.parse(localStorage.getItem("kithara_overrides") || "{}");
+        cfgBrand.value = saved.brandName || data.brand?.name || "Kithara";
+        cfgTag.value = saved.tagline || data.brand?.tagline || "Sri Lanka, Drawn from Memory";
+        cfgWA.value = saved.whatsapp || data.whatsapp || "94770000000";
+        cfgAccent.value = saved.accent || data.brand?.accent || "#CAFF00";
+        
+        document.getElementById("gh-owner").value = localStorage.getItem("kithara_gh_owner") || "";
+        document.getElementById("gh-repo").value = localStorage.getItem("kithara_gh_repo") || "kithara";
+        document.getElementById("gh-token").value = localStorage.getItem("kithara_gh_token") || "";
+      }
+
+      saveBrandBtn.addEventListener("click", () => {
+        const overrides = {
+          brandName: cfgBrand.value,
+          tagline: cfgTag.value,
+          whatsapp: cfgWA.value,
+          accent: cfgAccent.value
+        };
+        localStorage.setItem("kithara_overrides", JSON.stringify(overrides));
+        brandStatus.style.display = "block";
+        setTimeout(() => brandStatus.style.display = "none", 3000);
+      });
+
+      // Publish Live via GitHub Contents API
+      const publishBtn = document.getElementById("publish-btn");
+      const pubStatus = document.getElementById("publish-status");
+
+      publishBtn.addEventListener("click", async () => {
+        const owner = document.getElementById("gh-owner").value.trim();
+        const repo = document.getElementById("gh-repo").value.trim();
+        const token = document.getElementById("gh-token").value.trim();
+
+        if (!owner || !repo || !token) {
+          pubStatus.className = "status-msg error";
+          pubStatus.textContent = "Please fill Owner, Repo, and Token to publish live.";
+          pubStatus.style.display = "block";
+          return;
+        }
+
+        localStorage.setItem("kithara_gh_owner", owner);
+        localStorage.setItem("kithara_gh_repo", repo);
+        localStorage.setItem("kithara_gh_token", token);
+
+        pubStatus.className = "status-msg";
+        pubStatus.style.display = "block";
+        pubStatus.textContent = "Connecting to GitHub API...";
+
+        try {
+          // Fetch existing SHA of js/data.js
+          const getUrl = `https://api.github.com/repos/${owner}/${repo}/contents/js/data.js`;
+          const getRes = await fetch(getUrl, {
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github.v3+json"
+            }
+          });
+
+          if (!getRes.ok) {
+            throw new Error(`Failed to access repo (${getRes.status}). Verify token scope and repo name.`);
+          }
+
+          const fileInfo = await getRes.json();
+          const sha = fileInfo.sha;
+
+          // Merge current overrides into data object
+          const clone = JSON.parse(JSON.stringify(data));
+          clone.whatsapp = cfgWA.value;
+          clone.brand.name = cfgBrand.value;
+          clone.brand.tagline = cfgTag.value;
+          clone.brand.accent = cfgAccent.value;
+          clone.updated = new Date().toISOString().split("T")[0];
+
+          const newContent = `window.SITE_DATA = ${JSON.stringify(clone, null, 2)};\n`;
+          const encoded = btoa(unescape(encodeURIComponent(newContent)));
+
+          const putRes = await fetch(getUrl, {
+            method: "PUT",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github.v3+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: "Update site configuration from Admin Console",
+              content: encoded,
+              sha: sha
+            })
+          });
+
+          if (!putRes.ok) throw new Error("Commit failed: " + putRes.statusText);
+
+          pubStatus.className = "status-msg success";
+          pubStatus.textContent = "Success! Changes committed to GitHub main. Vercel deployment triggered.";
+        } catch (err) {
+          pubStatus.className = "status-msg error";
+          pubStatus.textContent = "Publish failed: " + err.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
