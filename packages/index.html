@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages — Kithara</title>
+  <meta name="description" content="Curated private journey blueprints across Sri Lanka with chauffeur guide, heritage stays, and seamless logistics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta property="og:title" content="Packages — Kithara">
+  <meta property="og:description" content="Curated private journey blueprints across Sri Lanka.">
+  <meta property="og:image" content="/images/hero.jpg">
+</head>
+<body>
+  <div class="page-curtain"></div>
+  <div class="cursor-dot"></div>
+
+    <header id="site-header" role="banner">
+    <div class="header-inner container">
+      <a class="site-logo" href="/" aria-label="Kithara — home"><img src="/images/logo.svg" alt="Kithara Crest" class="site-logo-icon" /><span class="site-logo-text">Kithara<span>.</span></span></a>
+
+      <nav id="nav-overlay" aria-label="Main navigation">
+        <ul class="nav-links" role="list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/destinations" class="nav-link">Destinations</a></li>
+          <li><a href="/packages" class="nav-link">Packages</a></li>
+          <li><a href="/experiences" class="nav-link">Experiences</a></li>
+          <li><a href="/trip-builder" class="nav-link">Trip Builder</a></li>
+          <li><a href="/gallery" class="nav-link">Gallery</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+          <li><a href="/contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/trip-builder" class="header-cta">Plan a Trip</a>
+        <button id="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+            <header class="page-header">
+      <div class="container">
+        <div class="stamp-badge">EXPEDITION BLUEPRINTS</div>
+        <h1 class="page-title reveal">Curated Routes</h1>
+        <p class="page-subtitle reveal">Tested itineraries with dedicated private chauffeur-guides, refined boutique lodges, and zero rushed transfers.</p>
+      </div>
+    </header>
+
+    <section class="packages-list container">
+      <div id="packages-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <section class="timeline-section container reveal">
+      <div class="timeline-header">
+        <div class="stamp-badge">HOW A PRIVATE JOURNEY UNFOLDS</div>
+        <h2>The Journey Anatomy</h2>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-card left">
+          <div class="timeline-step">01</div>
+          <h4>Airport Meet &amp; Private Transfer</h4>
+          <p>Your dedicated English-speaking chauffeur-guide receives you at Colombo (CMB) with cold towels and water. No waiting for tour buses.</p>
+        </div>
+        <div class="timeline-card right">
+          <div class="timeline-step">02</div>
+          <h4>Cultural Dawn Ascents</h4>
+          <p>We time Sigiriya and temple entries for early morning to avoid tropical heat and large tour crowds.</p>
+        </div>
+        <div class="timeline-card left">
+          <div class="timeline-step">03</div>
+          <h4>Highland Cloud Train</h4>
+          <p>Reserved 2nd-class scenic rail passage through the tea carpets while your vehicle safely takes your main luggage ahead.</p>
+        </div>
+        <div class="timeline-card right">
+          <div class="timeline-step">04</div>
+          <h4>Private Safari Trackers</h4>
+          <p>Dawn safari game drives with expert wildlife spotters who respect park conservation zones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="/" class="site-logo">Kithara<span>.</span></a>
+        <p class="footer-tagline">Sri Lanka, Drawn from Memory.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/trip-builder">Trip Builder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <a href="https://wa.me/94770000000" class="footer-wa" target="_blank" rel="noopener">+94 77 000 0000</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Kithara. All rights reserved.</p>
+      <div class="footer-meta">
+        <a href="/credits">Licences &amp; Credits</a>
+        <a href="/admin">Admin Access</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/credits.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const container = document.getElementById('packages-container');
+        const data = window.SITE_DATA || {};
+        const packages = data.packages || [];
+        const waNumber = data.whatsapp || '94770000000';
+
+        container.innerHTML = '';
+        packages.forEach(pkg => {
+          const item = document.createElement('div');
+          item.className = 'pkg-card reveal revealed';
+          const routeStops = (pkg.route || []).join(' &rarr; ');
+          const includesList = (pkg.includes || []).map(i => `<li>${i}</li>`).join('');
+          const waMsg = encodeURIComponent(`Hello Kithara! I would like to enquire about the "${pkg.name}" (${pkg.days} Days) package.`);
+
+          item.innerHTML = `
+            <div class="pkg-card-media">
+              <img src="/${pkg.img}" alt="${pkg.name}" loading="lazy" onerror="this.src='/images/hero.jpg'">
+              ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ''}
+            </div>
+            <div class="pkg-card-info">
+              <div class="pkg-meta-top">
+                <span class="pkg-days">${pkg.days} Days / ${pkg.days - 1} Nights</span>
+                <span class="pkg-price">${pkg.price}</span>
+              </div>
+              <h2 class="pkg-title">${pkg.name}</h2>
+              <p class="pkg-desc">${pkg.desc}</p>
+              
+              <div class="pkg-route">
+                <strong>Route:</strong> <span>${routeStops}</span>
+              </div>
+
+              <div class="pkg-includes">
+                <strong>Includes:</strong>
+                <ul>${includesList}</ul>
+              </div>
+
+              <div class="pkg-card-actions">
+                <a href="https://wa.me/${waNumber}?text=${waMsg}" class="btn-primary" target="_blank" rel="noopener">Inquire via WhatsApp &rarr;</a>
+                <a href="/trip-builder?pkg=${pkg.id}" class="btn-secondary">Customize in Trip Builder</a>
+              </div>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+
+      } catch (err) {
+        console.error('Packages error', err);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
