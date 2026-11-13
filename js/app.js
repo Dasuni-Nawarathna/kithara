@@ -246,52 +246,8 @@ function initScrollReveal() {
    5. CUSTOM CURSOR
    ============================================================ */
 function initCustomCursor() {
-  // Only on devices that support hover (desktops)
-  if (!window.matchMedia('(hover: hover)').matches) return;
-
-  var dot = document.createElement('div');
-  dot.className = 'cursor-dot';
-  dot.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(dot);
-
-  var mouseX = 0, mouseY = 0;
-  var rafPending = false;
-
-  document.addEventListener('mousemove', function (e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    if (!rafPending) {
-      rafPending = true;
-      requestAnimationFrame(function () {
-        dot.style.transform = 'translate(' + mouseX + 'px, ' + mouseY + 'px)';
-        rafPending = false;
-      });
-    }
-  });
-
-  // Interactive targets
-  var interactiveSelectors = 'a, button, [role="button"], input, label, select, textarea, .dest-card, .mood-btn';
-
-  document.addEventListener('mouseover', function (e) {
-    if (e.target.closest(interactiveSelectors)) {
-      dot.classList.add('cursor-active');
-    }
-  });
-
-  document.addEventListener('mouseout', function (e) {
-    if (e.target.closest(interactiveSelectors)) {
-      dot.classList.remove('cursor-active');
-    }
-  });
-
-  // Hide when leaving window
-  document.addEventListener('mouseleave', function () {
-    dot.style.opacity = '0';
-  });
-  document.addEventListener('mouseenter', function () {
-    dot.style.opacity = '1';
-  });
+  // Custom mouse follower disabled: native OS pointer preferred
+  return;
 }
 
 /* ============================================================
